@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowDownRight, ArrowRight, Coffee } from 'lucide-react';
+import { ArrowDownRight, ArrowRight } from 'lucide-react';
+import { Icons8Icon } from './components/Icons8Icon';
 import RotatingText from './components/RotatingText/RotatingText';
 import { MenuOrderBuilder } from './components/MenuOrderBuilder';
 import {
@@ -11,11 +12,23 @@ import {
   LUCIES_INFO,
 } from './data/lucies';
 
-const EASE = [0.23, 1, 0.32, 1] as const;
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function App() {
   const [hoveredDishIdx, setHoveredDishIdx] = useState<number>(0);
   const [activeReviewIdx, setActiveReviewIdx] = useState<number>(0);
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const vh = window.innerHeight || 900;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / maxScroll)));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const featuredShowcase = CAFE_MENU.slice(0, 6);
   const activePreview = featuredShowcase[hoveredDishIdx] ?? featuredShowcase[0];
@@ -23,26 +36,31 @@ export function App() {
 
   return (
     <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--ink)]">
+      <div
+        aria-hidden="true"
+        className="scroll-progress"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
       {/* Top Navigation */}
       <header className="w-full px-5 pt-6 pb-4 md:px-10">
         <nav
           aria-label="Primary navigation"
           className="mx-auto flex max-w-[1340px] items-center justify-between gap-4"
         >
-          <a href="#top" className="flex items-center gap-3">
+          <a href="#top" className="flex shrink-0 items-center gap-2.5 sm:gap-3">
             <span
               aria-hidden="true"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--espresso)] text-white"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--espresso)] text-white sm:h-10 sm:w-10"
             >
-              <Coffee className="h-4 w-4 text-[var(--espresso-gold)]" />
+              <Icons8Icon name="coffee" color="e5b963" size={19} />
             </span>
-            <span className="text-[length:var(--step-body)] font-bold tracking-[-0.03em] text-[var(--ink)]">
+            <span className="whitespace-nowrap text-[15px] font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-[length:var(--step-body)]">
               Lucie’s Cafe’ & Bistro
             </span>
           </a>
 
-          <div className="flex items-center gap-5 sm:gap-7">
-            <a href="#menu" className="nav-link text-[length:var(--step-small)] font-semibold text-[var(--ink)]">
+          <div className="flex items-center gap-3.5 sm:gap-7">
+            <a href="#menu" className="nav-link text-[14px] font-semibold text-[var(--ink)] sm:text-[length:var(--step-small)]">
               Menu
             </a>
             <a
@@ -59,9 +77,10 @@ export function App() {
             </a>
             <a
               href="#menu"
-              className="btn-ceramic inline-flex h-10 items-center rounded-full bg-[var(--accent)] px-5 text-[length:var(--step-small)] font-semibold text-white"
+              className="btn-ceramic inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--accent)] px-4 text-[14px] font-semibold text-white sm:px-5 sm:text-[length:var(--step-small)]"
             >
-              Order or book
+              <span className="hidden sm:inline">Order or book</span>
+              <span className="sm:hidden">Order</span>
             </a>
           </div>
         </nav>
@@ -114,13 +133,15 @@ export function App() {
                   href="#menu"
                   className="btn-ceramic inline-flex h-13 items-center gap-2.5 rounded-full bg-[var(--accent)] px-7 text-[length:var(--step-body)] font-semibold text-white"
                 >
+                  <Icons8Icon name="bag" color="ffffff" size={18} />
                   Browse menu & order
                   <ArrowDownRight className="h-4 w-4" />
                 </a>
                 <a
                   href="#visit"
-                  className="inline-flex h-13 items-center rounded-full bg-[var(--surface)] px-6 text-[length:var(--step-small)] font-semibold text-[var(--ink)] hover:bg-[var(--surface-deep)] tabular-nums"
+                  className="inline-flex h-13 items-center gap-2 rounded-full bg-[var(--surface)] px-6 text-[length:var(--step-small)] font-semibold text-[var(--ink)] hover:bg-[var(--surface-deep)] tabular-nums"
                 >
+                  <Icons8Icon name="clock" color="1d5c5c" size={16} />
                   Open till 00:00 daily
                 </a>
               </motion.div>
@@ -161,9 +182,9 @@ export function App() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <motion.h2
                 id="pours-heading"
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0.92, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.5, ease: EASE }}
                 className="text-[length:var(--step-head)] font-semibold tracking-[-0.035em] text-white"
               >
@@ -432,13 +453,15 @@ export function App() {
                   rel="noreferrer"
                   className="btn-ceramic inline-flex h-13 items-center gap-2 rounded-full bg-[var(--accent)] px-7 text-[length:var(--step-body)] font-semibold text-white"
                 >
+                  <Icons8Icon name="whatsapp" color="ffffff" size={18} />
                   WhatsApp {LUCIES_INFO.phone}
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
                   href={`mailto:${LUCIES_INFO.email}`}
-                  className="inline-flex h-13 items-center rounded-full bg-[var(--espresso)] px-6 text-[length:var(--step-small)] font-semibold text-white hover:bg-[#2a2a27]"
+                  className="inline-flex h-13 items-center gap-2 rounded-full bg-[var(--espresso)] px-6 text-[length:var(--step-small)] font-semibold text-white hover:bg-[#2a2a27]"
                 >
+                  <Icons8Icon name="mail" color="e5b963" size={16} />
                   {LUCIES_INFO.email}
                 </a>
               </div>
@@ -475,7 +498,10 @@ export function App() {
                 {LUCIES_INFO.name}
               </p>
               <p className="mt-1 text-[length:var(--step-small)] text-[var(--espresso-muted)]">
-                {LUCIES_INFO.addressLine1}, {LUCIES_INFO.addressLine2} · Est. 2021
+                {LUCIES_INFO.addressLine1}, {LUCIES_INFO.addressLine2} · Est. 2021 ·{' '}
+                <a href="https://icons8.com" target="_blank" rel="noreferrer" className="underline hover:text-white">
+                  Icons by Icons8
+                </a>
               </p>
             </div>
           </div>
@@ -485,19 +511,22 @@ export function App() {
               href={`https://wa.me/${LUCIES_INFO.whatsappDigits}`}
               target="_blank"
               rel="noreferrer"
-              className="text-[var(--espresso-gold)] hover:text-white"
+              className="inline-flex items-center gap-1.5 text-[var(--espresso-gold)] hover:text-white"
             >
+              <Icons8Icon name="whatsapp" color="e5b963" size={15} />
               WhatsApp {LUCIES_INFO.phone}
             </a>
-            <a href={`mailto:${LUCIES_INFO.email}`} className="text-[var(--espresso-muted)] hover:text-white">
+            <a href={`mailto:${LUCIES_INFO.email}`} className="inline-flex items-center gap-1.5 text-[var(--espresso-muted)] hover:text-white">
+              <Icons8Icon name="mail" color="d6d6d2" size={15} />
               {LUCIES_INFO.email}
             </a>
             <a
               href={LUCIES_INFO.instagram}
               target="_blank"
               rel="noreferrer"
-              className="text-[var(--espresso-muted)] hover:text-white"
+              className="inline-flex items-center gap-1.5 text-[var(--espresso-muted)] hover:text-white"
             >
+              <Icons8Icon name="coffee" color="d6d6d2" size={15} />
               Instagram {LUCIES_INFO.instagramHandle}
             </a>
           </div>

@@ -1,6 +1,14 @@
 import { useMemo, useState } from 'react';
-import { Minus, Plus, ShoppingBag } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
+import { Icons8Icon, type Icons8Name } from './Icons8Icon';
 import { CAFE_MENU, LUCIES_INFO, type MenuCategory } from '../data/lucies';
+
+const CATEGORY_ICON: Partial<Record<MenuCategory, Icons8Name>> = {
+  'Specialty Coffee': 'coffee',
+  'Mojitos & Shakes': 'cocktail',
+  Teas: 'coffee',
+  'Bites & Cakes': 'cake',
+};
 
 const CATEGORIES: MenuCategory[] = [
   'All',
@@ -87,18 +95,26 @@ export function MenuOrderBuilder() {
           <div className="mt-7 flex flex-wrap gap-2.5">
             {CATEGORIES.map((cat) => {
               const active = category === cat;
+              const iconName = CATEGORY_ICON[cat];
               return (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
                   aria-pressed={active}
-                  className={`cursor-pointer rounded-full px-5 py-2.5 text-[length:var(--step-small)] font-semibold ${
+                  className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-[length:var(--step-small)] font-semibold ${
                     active
                       ? 'bg-[var(--espresso)] text-white'
                       : 'bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-deep)]'
                   }`}
                 >
+                  {iconName && (
+                    <Icons8Icon
+                      name={iconName}
+                      color={active ? 'e5b963' : '1d5c5c'}
+                      size={16}
+                    />
+                  )}
                   {cat}
                 </button>
               );
@@ -178,7 +194,7 @@ export function MenuOrderBuilder() {
           <div className="bg-[var(--espresso)] p-7 text-white sm:p-8">
             <div className="flex items-center justify-between gap-3">
               <h3 className="flex items-center gap-2.5 text-[length:var(--step-lead)] font-semibold text-white">
-                <ShoppingBag className="h-5 w-5 text-[var(--espresso-gold)]" />
+                <Icons8Icon name="bag" color="e5b963" size={20} />
                 Your order slip
               </h3>
               <span className="rounded-full bg-[var(--accent)] px-3.5 py-1 text-[length:var(--step-small)] font-semibold text-white tabular-nums">
@@ -271,14 +287,16 @@ export function MenuOrderBuilder() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-ceramic flex h-13 w-full items-center justify-center rounded-full bg-[var(--accent)] px-5 text-[length:var(--step-body)] font-semibold text-white"
+                className="btn-ceramic flex h-13 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--accent)] px-5 text-[length:var(--step-small)] font-semibold text-white"
               >
-                Send to WhatsApp (+960 794-2229)
+                <Icons8Icon name="whatsapp" color="ffffff" size={18} />
+                Send WhatsApp Order
               </a>
               <a
                 href={mailtoHref}
-                className="flex h-12 w-full items-center justify-center rounded-full bg-[var(--espresso-panel)] px-5 text-[length:var(--step-small)] font-semibold text-white hover:bg-[#2d2d2a]"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--espresso-panel)] px-5 text-[length:var(--step-small)] font-semibold text-white hover:bg-[#2d2d2a]"
               >
+                <Icons8Icon name="mail" color="e5b963" size={16} />
                 Email {LUCIES_INFO.email}
               </a>
             </div>

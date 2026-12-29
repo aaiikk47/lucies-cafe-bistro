@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "icons": {
+    "pack": "m_rounded",
+    "sizes": [16, 18, 20, 24],
+    "color": "currentColor",
+    "items": {
+      "coffee": { "id": "109194", "commonName": "espresso-cup" },
+      "cocktail": { "id": "DGSvuNP3t6gJ", "commonName": "cocktail" },
+      "cake": { "id": "cMJ7zFIdpqYD", "commonName": "cheesecake" },
+      "bag": { "id": "85179", "commonName": "shopping-bag" },
+      "clock": { "id": "83147", "commonName": "clock" },
+      "whatsapp": { "id": "85192", "commonName": "whatsapp" },
+      "mail": { "id": "86875", "commonName": "mail" }
+    }
+  },
+  "tokens": {
+    "iconColor": "--ink",
+    "accent": "--accent"
+  }
+}
