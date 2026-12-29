@@ -41,73 +41,85 @@ export function App() {
         className="scroll-progress"
         style={{ transform: `scaleX(${scrollProgress})` }}
       />
-      {/* Top Navigation */}
-      <header className="w-full px-5 pt-6 pb-4 md:px-10">
-        <nav
-          aria-label="Primary navigation"
-          className="mx-auto flex max-w-[1340px] items-center justify-between gap-4"
-        >
-          <a href="#top" className="flex shrink-0 items-center gap-2.5 sm:gap-3">
-            <span
-              aria-hidden="true"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--espresso)] text-white sm:h-10 sm:w-10"
-            >
-              <Icons8Icon name="coffee" color="e5b963" size={19} />
-            </span>
-            <span className="whitespace-nowrap text-[15px] font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-[length:var(--step-body)]">
-              Lucie’s Cafe’ & Bistro
-            </span>
-          </a>
 
-          <div className="flex items-center gap-3.5 sm:gap-7">
-            <a href="#menu" className="nav-link text-[14px] font-semibold text-[var(--ink)] sm:text-[length:var(--step-small)]">
-              Menu
-            </a>
-            <a
-              href="#vibe"
-              className="nav-link hidden sm:inline text-[length:var(--step-small)] font-semibold text-[var(--ink)]"
-            >
-              Upstairs
-            </a>
-            <a
-              href="#visit"
-              className="nav-link hidden sm:inline text-[length:var(--step-small)] font-semibold text-[var(--ink)]"
-            >
-              Hours
-            </a>
-            <a
-              href="#menu"
-              className="btn-ceramic inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--accent)] px-4 text-[14px] font-semibold text-white sm:px-5 sm:text-[length:var(--step-small)]"
-            >
-              <span className="hidden sm:inline">Order or book</span>
-              <span className="sm:hidden">Order</span>
-            </a>
-          </div>
-        </nav>
-      </header>
+      {/* FULL-BLEED ATMOSPHERIC ESPRESSO HERO (100svh Desktop & Mobile) */}
+      <section
+        id="top"
+        aria-label="Lucie's Cafe and Bistro hero"
+        className="relative min-h-[100svh] w-full overflow-hidden bg-[var(--espresso)] text-white"
+      >
+        <img
+          src="/images/upper-terrace-canopy-tables-9ecf6b.jpg"
+          alt="Hand-poured latte on Lucie's second-floor open-air balcony overlooking sunlit Malé treetops"
+          width={1200}
+          height={1600}
+          className="cafe-drift absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div aria-hidden="true" className="lucies-hero-scrim pointer-events-none absolute inset-0" />
 
-      <main id="top">
-        {/* HERO — One Motif (Giant Circular Espresso Badge Frame) */}
-        <section
-          aria-label="Lucie's Cafe and Bistro hero"
-          className="relative overflow-hidden px-5 pt-8 pb-20 md:px-10 md:pt-12 md:pb-28"
-        >
-          <div className="mx-auto grid max-w-[1340px] grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+        {/* Overlay header */}
+        <header className="relative z-30 w-full px-5 pt-5 pb-4 md:px-10">
+          <nav
+            aria-label="Primary navigation"
+            className="mx-auto flex max-w-[1340px] items-center justify-between gap-4"
+          >
+            <a href="#top" className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--espresso-panel)] text-white sm:h-10 sm:w-10"
+              >
+                <Icons8Icon name="coffee" color="e5b963" size={19} />
+              </span>
+              <span className="whitespace-nowrap text-[15px] font-bold tracking-[-0.03em] text-white sm:text-[length:var(--step-body)]">
+                Lucie’s Cafe’ & Bistro
+              </span>
+            </a>
+
+            <div className="flex items-center gap-3.5 sm:gap-7">
+              <a href="#menu" className="nav-link text-[14px] font-semibold text-white/90 hover:text-[var(--espresso-gold)] sm:text-[length:var(--step-small)]">
+                Menu
+              </a>
+              <a
+                href="#vibe"
+                className="nav-link hidden sm:inline text-[length:var(--step-small)] font-semibold text-white/90 hover:text-[var(--espresso-gold)]"
+              >
+                Upstairs
+              </a>
+              <a
+                href="#visit"
+                className="nav-link hidden sm:inline text-[length:var(--step-small)] font-semibold text-white/90 hover:text-[var(--espresso-gold)]"
+              >
+                Hours
+              </a>
+              <a
+                href="#menu"
+                className="btn-ceramic inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--accent)] px-4 text-[14px] font-semibold text-white sm:px-5 sm:text-[length:var(--step-small)]"
+              >
+                <span className="hidden sm:inline">Order or book</span>
+                <span className="sm:hidden">Order</span>
+              </a>
+            </div>
+          </nav>
+        </header>
+
+        {/* Sovereign Hero Stage — Atmospheric Headline + Floating Circular Latte Medallion */}
+        <div className="relative z-20 mx-auto flex min-h-[calc(100svh-5rem)] max-w-[1340px] flex-col justify-end px-5 pt-10 pb-8 md:px-10 md:pb-12">
+          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
               <motion.h1
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0.92, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: EASE }}
-                className="text-[length:var(--step-display)] font-semibold tracking-[-0.04em] text-[var(--ink)]"
+                transition={{ duration: 0.65, ease: EASE }}
+                className="text-[clamp(2.65rem,5.8vw,5.4rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-white"
               >
                 Lucie’s Cafe’ & Bistro
               </motion.h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0.92, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
-                className="mt-6 max-w-[44ch] text-[length:var(--step-lead)] leading-[1.35] text-[var(--ink)]"
+                className="mt-5 max-w-[44ch] text-[length:var(--step-lead)] leading-[1.35] text-white/95"
               >
                 Dhilbahaaru Magu’s 4.7-rated neighborhood spot for{' '}
                 <RotatingText
@@ -116,7 +128,7 @@ export function App() {
                     'fresh berry mojitos.',
                     'midnight brownies & games.',
                   ]}
-                  mainClassName="inline-flex font-semibold text-[var(--accent)] overflow-hidden align-bottom"
+                  mainClassName="inline-flex font-semibold text-[var(--espresso-gold)] overflow-hidden align-bottom"
                   staggerDuration={0.015}
                   rotationInterval={3200}
                   effect="slide"
@@ -124,14 +136,14 @@ export function App() {
               </motion.p>
 
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0.92, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.16, ease: EASE }}
-                className="mt-8 flex flex-wrap items-center gap-4"
+                transition={{ duration: 0.55, delay: 0.14, ease: EASE }}
+                className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
               >
                 <a
                   href="#menu"
-                  className="btn-ceramic inline-flex h-13 items-center gap-2.5 rounded-full bg-[var(--accent)] px-7 text-[length:var(--step-body)] font-semibold text-white"
+                  className="btn-ceramic inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-[var(--accent)] px-7 text-[length:var(--step-body)] font-semibold text-white sm:w-auto"
                 >
                   <Icons8Icon name="bag" color="ffffff" size={18} />
                   Browse menu & order
@@ -139,39 +151,48 @@ export function App() {
                 </a>
                 <a
                   href="#visit"
-                  className="inline-flex h-13 items-center gap-2 rounded-full bg-[var(--surface)] px-6 text-[length:var(--step-small)] font-semibold text-[var(--ink)] hover:bg-[var(--surface-deep)] tabular-nums"
+                  className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-[var(--bg)] px-6 text-[length:var(--step-small)] font-semibold text-[var(--ink)] hover:bg-[var(--surface)] tabular-nums sm:w-auto"
                 >
                   <Icons8Icon name="clock" color="1d5c5c" size={16} />
                   Open till 00:00 daily
                 </a>
               </motion.div>
 
-              <p className="mt-8 text-[length:var(--step-small)] font-medium text-[var(--muted)] tabular-nums">
+              <p className="mt-7 text-[length:var(--step-small)] font-medium text-[var(--espresso-muted)] tabular-nums">
                 {LUCIES_INFO.established} · 4.7/5 Google Maps (37) · Direct delivery 12:00 to 23:00
               </p>
             </div>
 
-            {/* Giant circular emblem motif holding Lucie's signature hero plate */}
-            <div className="flex justify-center lg:col-span-6 lg:justify-end">
+            {/* Desktop Signature Circular Latte Medallion (One Motif) */}
+            <div className="hidden lg:col-span-5 lg:flex lg:flex-col lg:items-end">
               <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
+                initial={{ opacity: 0.92, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.65, ease: EASE }}
-                className="relative aspect-square w-full max-w-[540px] overflow-hidden rounded-full bg-[var(--espresso)] p-4 sm:p-6"
+                transition={{ duration: 0.7, ease: EASE }}
+                className="flex items-center gap-5 rounded-full bg-[var(--espresso)]/90 p-3.5 pr-7"
               >
-                <div className="h-full w-full overflow-hidden rounded-full">
+                <div className="h-28 w-28 shrink-0 overflow-hidden rounded-full bg-[var(--espresso-panel)]">
                   <img
                     src="/images/rosetta-latte-warm-brownie-959061.jpg"
                     alt="Hand-poured rosetta latte art paired with warm chocolate brownie and ice cream at Lucies"
                     width={1067}
                     height={1600}
-                    className="cafe-drift h-full w-full object-cover"
+                    className="h-full w-full object-cover"
                   />
+                </div>
+                <div className="max-w-[18ch]">
+                  <p className="text-base font-semibold text-white">Hand-poured till midnight</p>
+                  <p className="mt-1 text-sm text-[var(--espresso-muted)]">
+                    Ground AC bar &amp; 2nd-floor tree-canopy balcony
+                  </p>
                 </div>
               </motion.div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
+
+      <main>
 
         {/* SECTION 1: SHOWCASE — Index with Live Preview (Signature Bar & Kitchen) */}
         <section
