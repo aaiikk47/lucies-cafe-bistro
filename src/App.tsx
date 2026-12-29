@@ -1,0 +1,510 @@
+import { useState } from 'react';
+import { motion } from 'motion/react';
+import { ArrowDownRight, ArrowRight, Coffee } from 'lucide-react';
+import RotatingText from './components/RotatingText/RotatingText';
+import { MenuOrderBuilder } from './components/MenuOrderBuilder';
+import {
+  CAFE_FAQS,
+  CAFE_MENU,
+  CAFE_REVIEWS,
+  CAFE_SPECIMENS,
+  LUCIES_INFO,
+} from './data/lucies';
+
+const EASE = [0.23, 1, 0.32, 1] as const;
+
+export function App() {
+  const [hoveredDishIdx, setHoveredDishIdx] = useState<number>(0);
+  const [activeReviewIdx, setActiveReviewIdx] = useState<number>(0);
+
+  const featuredShowcase = CAFE_MENU.slice(0, 6);
+  const activePreview = featuredShowcase[hoveredDishIdx] ?? featuredShowcase[0];
+  const activeReview = CAFE_REVIEWS[activeReviewIdx];
+
+  return (
+    <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--ink)]">
+      {/* Top Navigation */}
+      <header className="w-full px-5 pt-6 pb-4 md:px-10">
+        <nav
+          aria-label="Primary navigation"
+          className="mx-auto flex max-w-[1340px] items-center justify-between gap-4"
+        >
+          <a href="#top" className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--espresso)] text-white"
+            >
+              <Coffee className="h-4 w-4 text-[var(--espresso-gold)]" />
+            </span>
+            <span className="text-[length:var(--step-body)] font-bold tracking-[-0.03em] text-[var(--ink)]">
+              Lucie’s Cafe’ & Bistro
+            </span>
+          </a>
+
+          <div className="flex items-center gap-5 sm:gap-7">
+            <a href="#menu" className="nav-link text-[length:var(--step-small)] font-semibold text-[var(--ink)]">
+              Menu
+            </a>
+            <a
+              href="#vibe"
+              className="nav-link hidden sm:inline text-[length:var(--step-small)] font-semibold text-[var(--ink)]"
+            >
+              Upstairs
+            </a>
+            <a
+              href="#visit"
+              className="nav-link hidden sm:inline text-[length:var(--step-small)] font-semibold text-[var(--ink)]"
+            >
+              Hours
+            </a>
+            <a
+              href="#menu"
+              className="btn-ceramic inline-flex h-10 items-center rounded-full bg-[var(--accent)] px-5 text-[length:var(--step-small)] font-semibold text-white"
+            >
+              Order or book
+            </a>
+          </div>
+        </nav>
+      </header>
+
+      <main id="top">
+        {/* HERO — One Motif (Giant Circular Espresso Badge Frame) */}
+        <section
+          aria-label="Lucie's Cafe and Bistro hero"
+          className="relative overflow-hidden px-5 pt-8 pb-20 md:px-10 md:pt-12 md:pb-28"
+        >
+          <div className="mx-auto grid max-w-[1340px] grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <motion.h1
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: EASE }}
+                className="text-[length:var(--step-display)] font-semibold tracking-[-0.04em] text-[var(--ink)]"
+              >
+                Lucie’s Cafe’ & Bistro
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
+                className="mt-6 max-w-[44ch] text-[length:var(--step-lead)] leading-[1.35] text-[var(--ink)]"
+              >
+                Dhilbahaaru Magu’s 4.7-rated neighborhood spot for{' '}
+                <RotatingText
+                  texts={[
+                    'African V60 pour-overs.',
+                    'fresh berry mojitos.',
+                    'midnight brownies & games.',
+                  ]}
+                  mainClassName="inline-flex font-semibold text-[var(--accent)] overflow-hidden align-bottom"
+                  staggerDuration={0.015}
+                  rotationInterval={3200}
+                  effect="slide"
+                />
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.16, ease: EASE }}
+                className="mt-8 flex flex-wrap items-center gap-4"
+              >
+                <a
+                  href="#menu"
+                  className="btn-ceramic inline-flex h-13 items-center gap-2.5 rounded-full bg-[var(--accent)] px-7 text-[length:var(--step-body)] font-semibold text-white"
+                >
+                  Browse menu & order
+                  <ArrowDownRight className="h-4 w-4" />
+                </a>
+                <a
+                  href="#visit"
+                  className="inline-flex h-13 items-center rounded-full bg-[var(--surface)] px-6 text-[length:var(--step-small)] font-semibold text-[var(--ink)] hover:bg-[var(--surface-deep)] tabular-nums"
+                >
+                  Open till 00:00 daily
+                </a>
+              </motion.div>
+
+              <p className="mt-8 text-[length:var(--step-small)] font-medium text-[var(--muted)] tabular-nums">
+                {LUCIES_INFO.established} · 4.7/5 Google Maps (37) · Direct delivery 12:00 to 23:00
+              </p>
+            </div>
+
+            {/* Giant circular emblem motif holding Lucie's signature hero plate */}
+            <div className="flex justify-center lg:col-span-6 lg:justify-end">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.65, ease: EASE }}
+                className="relative aspect-square w-full max-w-[540px] overflow-hidden rounded-full bg-[var(--espresso)] p-4 sm:p-6"
+              >
+                <div className="h-full w-full overflow-hidden rounded-full">
+                  <img
+                    src="/images/rosetta-latte-warm-brownie-959061.jpg"
+                    alt="Hand-poured rosetta latte art paired with warm chocolate brownie and ice cream at Lucies"
+                    width={1067}
+                    height={1600}
+                    className="cafe-drift h-full w-full object-cover"
+                  />
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 1: SHOWCASE — Index with Live Preview (Signature Bar & Kitchen) */}
+        <section
+          aria-labelledby="pours-heading"
+          className="w-full bg-[var(--espresso)] px-5 py-20 text-white md:px-10 md:py-32"
+        >
+          <div className="mx-auto max-w-[1340px]">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <motion.h2
+                id="pours-heading"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, ease: EASE }}
+                className="text-[length:var(--step-head)] font-semibold tracking-[-0.035em] text-white"
+              >
+                Signature pours & plates
+              </motion.h2>
+              <p className="text-[length:var(--step-small)] text-[var(--espresso-muted)]">
+                Select any row to inspect the bar photo
+              </p>
+            </div>
+
+            <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+              <div className="space-y-3 lg:col-span-7">
+                {featuredShowcase.map((item, idx) => {
+                  const active = idx === hoveredDishIdx;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onMouseEnter={() => setHoveredDishIdx(idx)}
+                      onFocus={() => setHoveredDishIdx(idx)}
+                      onClick={() => setHoveredDishIdx(idx)}
+                      aria-pressed={active}
+                      className={`flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left ${
+                        active
+                          ? 'bg-[var(--accent)] text-white'
+                          : 'bg-[var(--espresso-panel)] text-white hover:bg-[#2c2c29]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3.5">
+                        <span
+                          aria-hidden="true"
+                          className={`h-3 w-3 shrink-0 rounded-full ${
+                            active ? 'bg-[var(--espresso-gold)]' : 'bg-white/40'
+                          }`}
+                        />
+                        <span className="text-[length:var(--step-lead)] font-semibold leading-[1.15]">
+                          {item.name}
+                        </span>
+                      </div>
+                      <span className="hidden shrink-0 text-[length:var(--step-small)] font-medium text-[var(--espresso-muted)] sm:inline">
+                        {item.tag}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="lg:col-span-5">
+                <div className="mx-auto aspect-square w-full max-w-[440px] overflow-hidden rounded-full bg-[var(--espresso-panel)]">
+                  <img
+                    key={activePreview.id}
+                    src={activePreview.image}
+                    alt={activePreview.alt}
+                    width={1200}
+                    height={1200}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <p className="mt-5 text-center text-[length:var(--step-body)] text-white">
+                  {activePreview.note}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 2: FEATURES — Specimens on Colour Tiles (Upstairs, Games & Bar) */}
+        <section
+          id="vibe"
+          aria-labelledby="vibe-heading"
+          className="w-full bg-[var(--bg)] px-5 py-20 md:px-10 md:py-32"
+        >
+          <div className="mx-auto max-w-[1340px]">
+            <motion.h2
+              id="vibe-heading"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, ease: EASE }}
+              className="text-[length:var(--step-head)] font-semibold tracking-[-0.035em] text-[var(--ink)]"
+            >
+              Two stories of Malé charm
+            </motion.h2>
+
+            <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">
+              {CAFE_SPECIMENS.map((spec, idx) => (
+                <motion.article
+                  key={spec.title}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE }}
+                  style={{ backgroundColor: spec.tileBg, color: spec.tileInk }}
+                  className="flex flex-col justify-between p-7 sm:p-8"
+                >
+                  <div className="mx-auto aspect-square w-full max-w-[300px] overflow-hidden rounded-full">
+                    <img
+                      src={spec.image}
+                      alt={spec.alt}
+                      width={1200}
+                      height={1200}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="mt-8">
+                    <h3 className="text-[length:var(--step-lead)] font-semibold leading-[1.15]">
+                      {spec.title}
+                    </h3>
+                    <p className="mt-3 text-[length:var(--step-body)] leading-[1.5]">
+                      {spec.note}
+                    </p>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 3: INTERACTIVE MENU & ORDER BUILDER */}
+        <section
+          id="menu"
+          aria-labelledby="menu-heading"
+          className="w-full bg-[var(--bg)] px-5 py-16 md:px-10 md:py-24"
+        >
+          <MenuOrderBuilder />
+        </section>
+
+        {/* SECTION 4: TESTIMONIAL — Portrait and Offset Quotation */}
+        <section
+          id="reviews"
+          aria-labelledby="reviews-heading"
+          className="w-full bg-[var(--surface)] px-5 py-20 md:px-10 md:py-32"
+        >
+          <div className="mx-auto grid max-w-[1340px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <div className="mx-auto aspect-square w-full max-w-[400px] overflow-hidden rounded-full bg-[var(--espresso)]">
+                <img
+                  src="/images/blueberry-cheesecake-slice-d18940.jpg"
+                  alt="Baked blueberry cheesecake slice plated on blue ceramic at Lucies Cafe"
+                  width={901}
+                  height={901}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <h2
+                id="reviews-heading"
+                className="text-[length:var(--step-head)] font-semibold tracking-[-0.035em] text-[var(--ink)]"
+              >
+                Neighborhood regulars
+              </h2>
+
+              <motion.blockquote
+                key={activeReview.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, ease: EASE }}
+                className="mt-7"
+              >
+                <p className="text-[length:var(--step-lead)] leading-[1.4] text-[var(--ink)]">
+                  “{activeReview.quote}”
+                </p>
+                <footer className="mt-5 text-[length:var(--step-small)] font-semibold text-[var(--accent)]">
+                  {activeReview.author} · {activeReview.detail}
+                </footer>
+              </motion.blockquote>
+
+              <div className="mt-7 flex flex-wrap gap-2.5">
+                {CAFE_REVIEWS.map((rev, idx) => (
+                  <button
+                    key={rev.id}
+                    type="button"
+                    onClick={() => setActiveReviewIdx(idx)}
+                    aria-pressed={activeReviewIdx === idx}
+                    className={`cursor-pointer rounded-full px-5 py-2 text-[length:var(--step-small)] font-semibold ${
+                      activeReviewIdx === idx
+                        ? 'bg-[var(--espresso)] text-white'
+                        : 'bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--surface-deep)]'
+                    }`}
+                  >
+                    {rev.author}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 5: FAQ — Clean Two-Column Cafe Notes */}
+        <section
+          id="faq"
+          aria-labelledby="faq-heading"
+          className="w-full bg-[var(--bg)] px-5 py-20 md:px-10 md:py-28"
+        >
+          <div className="mx-auto grid max-w-[1340px] grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <h2
+                id="faq-heading"
+                className="text-[length:var(--step-head)] font-semibold tracking-[-0.035em] text-[var(--ink)]"
+              >
+                Good to know
+              </h2>
+              <p className="mt-4 max-w-[34ch] text-[length:var(--step-body)] text-[var(--ink)]">
+                Midnight hours, direct Malé delivery, upstairs seating, and community events.
+              </p>
+            </div>
+
+            <div className="md:columns-2 md:gap-12 lg:col-span-8">
+              {CAFE_FAQS.map((item) => (
+                <p
+                  key={item.question}
+                  className="mb-6 break-inside-avoid text-[length:var(--step-body)] leading-[1.55] text-[var(--ink)]"
+                >
+                  <strong className="font-semibold text-[var(--ink)]">{item.question}</strong>{' '}
+                  {item.answer}
+                </p>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 6: VISIT & HOURS */}
+        <section
+          id="visit"
+          aria-labelledby="visit-heading"
+          className="w-full bg-[var(--surface)] px-5 py-20 md:px-10 md:py-28"
+        >
+          <div className="mx-auto grid max-w-[1340px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <h2
+                id="visit-heading"
+                className="text-[length:var(--step-head)] font-semibold tracking-[-0.035em] text-[var(--ink)]"
+              >
+                Find us on Dhilbahaaru Magu
+              </h2>
+              <p className="mt-5 text-[length:var(--step-body)] text-[var(--ink)]">
+                {LUCIES_INFO.addressLine1}, {LUCIES_INFO.addressLine2}. Look for our black circular sign, white painted brick, and warm neon wings inside the doorway.
+              </p>
+
+              <dl className="mt-7 space-y-2.5 text-[length:var(--step-small)] tabular-nums">
+                <div className="flex justify-between gap-4 bg-[var(--bg)] px-5 py-3">
+                  <dt className="font-medium text-[var(--muted)]">Saturday to Thursday</dt>
+                  <dd className="font-semibold text-[var(--ink)]">09:00 to 00:00</dd>
+                </div>
+                <div className="flex justify-between gap-4 bg-[var(--bg)] px-5 py-3">
+                  <dt className="font-medium text-[var(--muted)]">Friday</dt>
+                  <dd className="font-semibold text-[var(--ink)]">17:00 to 00:00</dd>
+                </div>
+                <div className="flex justify-between gap-4 bg-[var(--bg)] px-5 py-3">
+                  <dt className="font-medium text-[var(--muted)]">Direct Malé delivery</dt>
+                  <dd className="font-semibold text-[var(--ink)]">12:00 to 23:00</dd>
+                </div>
+              </dl>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href={`https://wa.me/${LUCIES_INFO.whatsappDigits}?text=${encodeURIComponent(
+                    "Hello Lucie's Cafe' & Bistro! I would like to reserve a table or order delivery."
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-ceramic inline-flex h-13 items-center gap-2 rounded-full bg-[var(--accent)] px-7 text-[length:var(--step-body)] font-semibold text-white"
+                >
+                  WhatsApp {LUCIES_INFO.phone}
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={`mailto:${LUCIES_INFO.email}`}
+                  className="inline-flex h-13 items-center rounded-full bg-[var(--espresso)] px-6 text-[length:var(--step-small)] font-semibold text-white hover:bg-[#2a2a27]"
+                >
+                  {LUCIES_INFO.email}
+                </a>
+              </div>
+            </div>
+
+            <div className="flex justify-center lg:col-span-6 lg:justify-end">
+              <div className="aspect-[4/5] w-full max-w-[460px] overflow-hidden bg-[var(--espresso)]">
+                <img
+                  src="/images/lucies-storefront-dhilbahaaru-b92c66.jpg"
+                  alt="Lucies Cafe and Bistro two-story white brick storefront on Dhilbahaaru Magu, Male"
+                  width={1084}
+                  height={1582}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* SECTION 7: FOOTER — The Mark, Built Large */}
+      <footer className="bg-[var(--espresso)] px-5 py-20 text-white md:px-10 md:py-24">
+        <div className="mx-auto flex max-w-[1340px] flex-col items-center justify-between gap-10 md:flex-row">
+          <div className="flex items-center gap-5">
+            <div
+              aria-hidden="true"
+              className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-white text-[var(--espresso)]"
+            >
+              <span className="text-[20px] font-bold tracking-[-0.04em]">Lucie’s</span>
+            </div>
+            <div>
+              <p className="text-[length:var(--step-lead)] font-semibold text-white">
+                {LUCIES_INFO.name}
+              </p>
+              <p className="mt-1 text-[length:var(--step-small)] text-[var(--espresso-muted)]">
+                {LUCIES_INFO.addressLine1}, {LUCIES_INFO.addressLine2} · Est. 2021
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-6 text-[length:var(--step-small)] font-semibold">
+            <a
+              href={`https://wa.me/${LUCIES_INFO.whatsappDigits}`}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[var(--espresso-gold)] hover:text-white"
+            >
+              WhatsApp {LUCIES_INFO.phone}
+            </a>
+            <a href={`mailto:${LUCIES_INFO.email}`} className="text-[var(--espresso-muted)] hover:text-white">
+              {LUCIES_INFO.email}
+            </a>
+            <a
+              href={LUCIES_INFO.instagram}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[var(--espresso-muted)] hover:text-white"
+            >
+              Instagram {LUCIES_INFO.instagramHandle}
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

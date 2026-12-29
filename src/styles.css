@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f6f6f4;
+  --surface: #eaeae6;
+  --surface-deep: #dcdcd6;
+  --ink: #141413;
+  --muted: #4b4b48;
+  --accent: #1d5c5c;
+  --accent-hover: #144444;
+  --accent-ink: #ffffff;
+  --espresso: #141413;
+  --espresso-panel: #21211f;
+  --espresso-gold: #e5b963;
+  --espresso-muted: #d6d6d2;
+
+  --font-sans: 'Albert Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+  --step-lead: clamp(1.25rem, 1.12rem + 0.55vw, 1.55rem);
+  --step-head: clamp(2rem, 1.45rem + 2.3vw, 3.35rem);
+  --step-display: clamp(2.4rem, 2rem + 3.4vw, 4.75rem);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-size: var(--step-body);
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  a {
+    transition: transform 160ms var(--ease-out), background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+  }
+
+  button:active,
+  a:active {
+    transform: scale(0.97);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes roast-drift {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.cafe-drift {
+  animation: roast-drift 19s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-ceramic:hover {
+    background-color: var(--accent-hover);
+  }
+
+  .nav-link:hover {
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cafe-drift {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
